@@ -15,17 +15,27 @@ const Feed = () => {
             })
     },[])
   return (
-    <section className="feed-section">
+    <section className="feed-section panel">
+      <div className="panel-header">
+        <p className="panel-kicker">Community feed</p>
+        <h2>Recent uploads</h2>
+        <p className="panel-subtitle">Fresh posts appear here as soon as they are published.</p>
+      </div>
 
       {posts.length > 0 ? (
-        posts.map((post) => (
-          <div key={post._id} className="post-card">
-            <img src={post.image} alt={post.caption} />
-            <p>{post.caption}</p>
-          </div>
-        ))
+        <div className="post-grid">
+          {posts.map((post) => (
+            <article key={post._id} className="post-card">
+              <img src={post.image} alt={post.caption} />
+              <p>{post.caption}</p>
+            </article>
+          ))}
+        </div>
       ) : (
-        <h1>No Post Available</h1>
+        <div className="empty-state">
+          <h3>No posts available</h3>
+          <p>Your uploaded images will show up here.</p>
+        </div>
       )}
 
     </section>
